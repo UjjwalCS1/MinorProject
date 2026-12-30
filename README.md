@@ -18,6 +18,10 @@ Tested on 892 images from the DIMPSAR whole-plant set.
 
 Hardest species for the ensemble: Henna (F1 0.50) and Nagadali (F1 0.74).
 
+![Model performance comparison](outputs_plant/results/03_model_performance_comparison.png)
+
+![Validation accuracy curves](outputs_plant/results/04_validation_accuracy_curves.png)
+
 ## Dataset
 
 DIMPSAR: 5,945 whole-plant images of 40 species, split 70/15/15 (stratified, seed 42).
@@ -31,9 +35,18 @@ Indian Medicinal Leaves Image Datasets/
     └── ...
 ```
 
+## How It Works
+
+1. Images are resized to 224×224 with padding.
+2. Six ImageNet-pretrained CNNs are trained: first the classifier head (up to 20 epochs), then the last 30 layers (up to 5 epochs).
+3. The three models with the best validation accuracy (ResNet50V2, DenseNet121, EfficientNetB0) are combined by averaging their probabilities.
+4. Grad-CAM shows which image regions influenced ResNet50V2.
+
 ## Setup
 
 ```bash
+git clone https://github.com/UjjwalCS1/MinorProject.git
+cd MinorProject
 python -m venv tf-env
 tf-env\Scripts\activate          # Linux/macOS: source tf-env/bin/activate
 pip install -r requirements.txt
@@ -41,7 +54,7 @@ pip install -r requirements.txt
 
 ## Usage
 
-**1. Train:** run all cells in `dimpsar_plant_detection.ipynb`. Models and `meta.json` are saved in `outputs_plant/`.
+**1. Train:** place the dataset as shown above and run all cells in `plant_identification.ipynb`. The trained `.keras` models and `meta.json` are saved in `outputs_plant/`.
 
 **2. Run the web app:**
 
@@ -51,28 +64,23 @@ streamlit run app.py
 
 Upload or capture a photo to see the top 3 predictions, each model's answer and a Grad-CAM heatmap.
 
-**3. Run experiments** (after training):
-
-| Script | Study |
-|---|---|
-| `1_ablation.py` | Single models vs ensembles |
-| `2_classwise.py` | Hardest species and confused pairs |
-| `3_inference_time.py` | Prediction speed and model size |
-| `4_gradcam_compare.py` | Grad-CAM across all six models |
-| `5_robustness.py` | Lighting and background changes |
-
-Outputs are saved in `outputs_plant/experiments/`.
+> The trained model files are not included in this repository because of their size, so run the notebook before starting the app.
 
 ## Project Structure
 
 ```
-├── dimpsar_plant_detection.ipynb
-├── app.py
-├── common.py
-├── 1_ablation.py ... 5_robustness.py
+MinorProject/
+├── plant_identification.ipynb   # training, evaluation, prediction
+├── app.py                       # Streamlit web app
 ├── requirements.txt
-└── outputs_plant/          # created by training
+└── outputs_plant/
+    ├── meta.json                # class names and selected models
+    └── results/                 # graphs, training histories, sample predictions
 ```
+
+## Sample Grad-CAM
+
+![Grad-CAM example](outputs_plant/results/gradcam_ResNet50V2_1830.png)
 
 ## Limitations
 
