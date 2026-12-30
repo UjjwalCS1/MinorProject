@@ -1,0 +1,33 @@
+# Virtual environment
+tf-env/
+venv/
+.venv/
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset (download separately)
+Indian Medicinal Leaves Image Datasets/
+*.zip
+field_photos/
+
+# Trained models and cached predictions (too large for GitHub)
+*.keras
+*.h5
+*.npz
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Word temporary files
+~$*.docx

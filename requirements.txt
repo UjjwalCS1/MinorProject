@@ -1,0 +1,19 @@
+# Deep learning (version used for training)
+tensorflow==2.22.1
+
+# Data and evaluation
+numpy
+pandas
+scikit-learn
+
+# Images and plots
+pillow
+matplotlib
+seaborn
+
+# Web app
+streamlit
+
+# Notebook
+jupyter
+ipykernel
